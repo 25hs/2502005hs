@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#191714">
+    <title>회원가입 | 다솔의 이글스 더그아웃</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="index.html" aria-label="다솔의 이글스 더그아웃 홈">
+                <span class="diamond" aria-hidden="true"></span><span>DASOL'S <em>DUGOUT</em></span>
+            </a>
+            <span class="header-team">HANWHA EAGLES FAN PAGE</span>
+        </div>
+    </header>
+    <div class="nav-bar"><nav class="shell" aria-label="프로필 메뉴">
+            <a href="index.html">자기소개</a>
+            <a href="interests.html">관심사</a>
+            <a href="photos.html">사진</a>
+            <a href="department.html">학과소개</a>
+            <a href="work.html">하는 일</a>
+            <a href="schedule.html">시간표</a>
+            <a href="signup.html" aria-current="page">회원가입</a>
+            <a class="school" href="https://www.hansung.ac.kr/" target="_blank" rel="noopener">학교 홈페이지 ↗</a>
+    </nav></div>
+    <main class="shell inner-page" id="main">
+    <header class="page-heading"><p class="eyebrow">FAN CLUB</p><h1>회원가입</h1></header>
+    <section class="card">
+        <h2>회원가입</h2>
+        <p class="hint" id="signup-note">과제용 연습 폼입니다. 가상의 정보로 입력해 주세요. 입력값은 저장되거나 전송되지 않습니다.</p>
+        <form method="post" aria-describedby="signup-note" onsubmit="return showResult()" onreset="resetMessages()">
+            <div class="field">
+                <label for="nickname">닉네임 *</label>
+                <input type="text" id="nickname" name="nickname" required maxlength="20">
+            </div>
+            <div class="field">
+                <label for="password">비밀번호 * <span class="hint">(6자 이상)</span></label>
+                <input type="password" id="password" name="password" required minlength="6" autocomplete="new-password">
+            </div>
+            <div class="field">
+                <label for="email">이메일 *</label>
+                <input type="email" id="email" name="email" placeholder="example@example.com" required>
+            </div>
+            <fieldset>
+                <legend>가입 유형 *</legend>
+                <label><input type="radio" name="memberType" value="student" required> 학생</label>
+                <label><input type="radio" name="memberType" value="visitor"> 일반 방문자</label>
+            </fieldset>
+            <fieldset>
+                <legend>관심 분야 (여러 개 선택 가능)</legend>
+                <label><input type="checkbox" name="interest" value="game"> 게임</label>
+                <label><input type="checkbox" id="baseball" name="interest" value="baseball"
+                              aria-controls="favorite-teams" onchange="showTeams(this.checked)"> 야구</label>
+                <label><input type="checkbox" name="interest" value="food"> 외식·카페</label>
+            </fieldset>
+            <fieldset id="favorite-teams" hidden disabled>
+                <legend>좋아하는 구단 (여러 개 선택 가능)</legend>
+                <label class="home-team"><input type="checkbox" name="team" value="한화"> 한화 이글스</label>
+                <label><input type="checkbox" name="team" value="KIA"> KIA 타이거즈</label>
+                <label><input type="checkbox" name="team" value="KT"> KT 위즈</label>
+                <label><input type="checkbox" name="team" value="LG"> LG 트윈스</label>
+                <label><input type="checkbox" name="team" value="NC"> NC 다이노스</label>
+                <label><input type="checkbox" name="team" value="SSG"> SSG 랜더스</label>
+                <label><input type="checkbox" name="team" value="두산"> 두산 베어스</label>
+                <label><input type="checkbox" name="team" value="롯데"> 롯데 자이언츠</label>
+                <label><input type="checkbox" name="team" value="삼성"> 삼성 라이온즈</label>
+                <label><input type="checkbox" name="team" value="키움"> 키움 히어로즈</label>
+            </fieldset>
+            <div class="field">
+                <label for="visit">방문 경로</label>
+                <select id="visit" name="visit" onchange="showVisit(this.value)">
+                    <option value="">선택해 주세요</option>
+                    <option value="수업">수업</option>
+                    <option value="지인 소개">지인 소개</option>
+                    <option value="기타">기타</option>
+                </select>
+                <p id="visit-note" class="hint" aria-live="polite"></p>
+            </div>
+            <div class="field">
+                <label for="message">남기고 싶은 말</label>
+                <textarea id="message" name="message" rows="3" maxlength="200"></textarea>
+            </div>
+            <button id="submit-button" type="submit" disabled>가입 연습하기</button>
+            <button class="secondary" type="reset">다시 입력</button>
+            <p id="form-result" role="status"></p>
+        </form>
+    </section>
+    </main>
+    <footer class="shell site-footer"><span>김다솔의 이글스 더그아웃</span><span>웹프로그래밍 기말과제 · 개인 팬 페이지</span></footer>
+    <script>
+        document.getElementById("submit-button").disabled = false;
+        showTeams(document.getElementById("baseball").checked);
+
+        // change 이벤트: 야구에 관심이 있을 때만 구단을 고를 수 있습니다.
+        function showTeams(isBaseballSelected) {
+            var teamGroup = document.getElementById("favorite-teams");
+            teamGroup.hidden = !isBaseballSelected;
+            teamGroup.disabled = !isBaseballSelected;
+
+            if (!isBaseballSelected) {
+                var teamCheckboxes = teamGroup.getElementsByTagName("input");
+                for (var i = 0; i < teamCheckboxes.length; i++) {
+                    teamCheckboxes[i].checked = false;
+                }
+            }
+        }
+
+        // change 이벤트: 선택한 방문 경로를 표시합니다.
+        function showVisit(visit) {
+            var note = document.getElementById("visit-note");
+
+            if (visit === "") {
+                note.textContent = "";
+            } else {
+                note.textContent = "선택한 방문 경로는 " + visit + "입니다.";
+            }
+        }
+
+        // submit 이벤트: 필수 입력을 통과하면 화면에 결과를 표시합니다.
+        function showResult() {
+            var nickname = document.getElementById("nickname").value.trim();
+            var result = document.getElementById("form-result");
+
+            if (nickname === "") {
+                result.textContent = "닉네임을 입력해 주세요.";
+                document.getElementById("nickname").focus();
+            } else {
+                result.textContent = nickname + "님, 회원가입 입력을 확인했습니다.";
+            }
+
+            return false; // 과제용 폼이므로 서버로 전송하지 않습니다.
+        }
+
+        // reset 이벤트: 폼과 함께 화면에 표시된 안내도 초기화합니다.
+        function resetMessages() {
+            showTeams(false);
+            document.getElementById("visit-note").textContent = "";
+            document.getElementById("form-result").textContent = "";
+        }
+    </script>
+</body>
+</html>

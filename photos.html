@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#191714">
+    <title>사진 | 다솔의 이글스 더그아웃</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="index.html" aria-label="다솔의 이글스 더그아웃 홈">
+                <span class="diamond" aria-hidden="true"></span><span>DASOL'S <em>DUGOUT</em></span>
+            </a>
+            <span class="header-team">HANWHA EAGLES FAN PAGE</span>
+        </div>
+    </header>
+    <div class="nav-bar"><nav class="shell" aria-label="프로필 메뉴">
+            <a href="index.html">자기소개</a>
+            <a href="interests.html">관심사</a>
+            <a href="photos.html" aria-current="page">사진</a>
+            <a href="department.html">학과소개</a>
+            <a href="work.html">하는 일</a>
+            <a href="schedule.html">시간표</a>
+            <a href="signup.html">회원가입</a>
+            <a class="school" href="https://www.hansung.ac.kr/" target="_blank" rel="noopener">학교 홈페이지 ↗</a>
+    </nav></div>
+    <main class="shell inner-page" id="main">
+    <header class="page-heading"><p class="eyebrow">PHOTO ALBUM</p><h1>사진</h1></header>
+    <section class="card" id="gallery">
+        <h2>사진</h2>
+        <button id="profile-button" type="button" aria-pressed="true" onclick="showProfile()">프로필 사진</button>
+        <button id="cats-button" type="button" aria-pressed="false" onclick="showCats()">반려묘 사진</button>
+        <button id="ballpark-button" type="button" aria-pressed="false" onclick="showBallpark()">한화 직관 사진</button>
+        <figure>
+            <img id="gallery-photo" class="gallery-photo" src="profile.jpg" alt="김다솔의 프로필 사진"
+                 onmouseover="highlightPhoto(this)" onmouseout="restorePhoto(this)">
+            <figcaption id="photo-caption" aria-live="polite">김다솔의 프로필 사진입니다.</figcaption>
+        </figure>
+    </section>
+    </main>
+    <footer class="shell site-footer"><span>김다솔의 이글스 더그아웃</span><span>웹프로그래밍 기말과제 · 개인 팬 페이지</span></footer>
+    <script>
+        // click 이벤트: 버튼을 누르면 사진과 설명이 바뀝니다.
+        function showProfile() {
+            showPhoto("profile.jpg", "김다솔의 프로필 사진", "김다솔의 프로필 사진입니다.", "profile-button");
+        }
+
+        function showCats() {
+            showPhoto("cats.jpg", "왼쪽에 모짜, 오른쪽에 체다가 있는 사진",
+                "왼쪽은 하얀 코를 가진 모짜, 오른쪽은 동글동글한 체다입니다.", "cats-button");
+        }
+
+        function showBallpark() {
+            showPhoto("ballpark.jpg", "푸른 하늘 아래 야구장과 주황색 유니폼을 입은 한화 팬들",
+                "한화 이글스 직관 날, 관중석에서 본 야구장입니다.", "ballpark-button");
+        }
+
+        function showPhoto(source, description, caption, buttonId) {
+            var photo = document.getElementById("gallery-photo");
+            photo.src = source;
+            photo.alt = description;
+            photo.classList.toggle("gallery-wide", buttonId === "ballpark-button");
+            document.getElementById("photo-caption").textContent = caption;
+
+            var buttons = document.querySelectorAll('main button[aria-pressed]');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].setAttribute("aria-pressed", buttons[i].id === buttonId);
+            }
+        }
+
+        // mouseover, mouseout 이벤트: 사진에 마우스를 올리면 테두리 색이 바뀝니다.
+        function highlightPhoto(photo) {
+            photo.style.borderColor = "#f55b23";
+        }
+
+        function restorePhoto(photo) {
+            photo.style.borderColor = "#dcd3c7";
+        }
+
+        if (location.search === "?photo=ballpark") {
+            showBallpark();
+        }
+    </script>
+</body>
+</html>
